@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Desa Pintar</title>
+  <style>
+    :root{
+      --primary:#0f766e;
+      --accent:#22c55e;
+      --bg:#f0fdfa;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --glow:0 0 25px rgba(34,197,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;background:radial-gradient(circle at top,#ccfbf1,transparent 60%),var(--bg);color:var(--text);overflow-x:hidden}
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,var(--primary),#115e59,#0d9488);background-size:200% 200%;animation:grad 8s ease infinite;color:#fff}
+    @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+    .brand{font-weight:900;letter-spacing:.4px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+    .menu{display:flex;gap:14px;flex-wrap:wrap}
+    .menu a{color:#e5fffb;text-decoration:none;font-weight:700;position:relative}
+    .menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#bbf7d0;transition:.3s}
+    .menu a:hover::after{width:100%}
+    main{padding:22px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+    .card{background:linear-gradient(180deg,#ffffff,#f8fafc);border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.12);padding:18px;transform:translateY(20px);opacity:0;animation:reveal .9s ease forwards}
+    @keyframes reveal{to{transform:none;opacity:1}}
+    .card:hover{box-shadow:0 30px 70px rgba(0,0,0,.18),var(--glow)}
+    .pill{display:inline-block;background:#ecfeff;color:#0369a1;padding:6px 12px;border-radius:999px;font-weight:800;animation:pulse 2.5s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.5)}50%{box-shadow:0 0 0 12px rgba(14,165,233,0)}}
+    h1{font-size:36px;margin:10px 0}
+    h2{margin:6px 0 10px}
+    p{color:var(--muted)}
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+    .btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;cursor:pointer;position:relative;overflow:hidden}
+    .btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.45),transparent 40%);opacity:0;transition:.3s}
+    .btn:hover::after{opacity:1}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+    .btn.primary:hover{box-shadow:var(--glow)}
+    .btn.ghost{background:#ecfeff;color:#065f46}
+    section{margin-top:24px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .list{display:grid;gap:10px}
+    .item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:14px;background:#f8fafc;transition:.35s}
+    .item:hover{transform:translateX(6px) scale(1.02)}
+    .badge{background:#dcfce7;color:#166534;padding:6px 10px;border-radius:999px;font-weight:900}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{padding:8px 14px;border-radius:999px;background:#e2e8f0;cursor:pointer;font-weight:800;transition:.3s}
+    .tab.active{background:linear-gradient(135deg,#22c55e,#86efac);color:#052e16;box-shadow:var(--glow)}
+    .hidden{display:none}
+    form{display:grid;gap:10px}
+    input,select,textarea{padding:12px;border-radius:12px;border:1px solid #cbd5e1;transition:.3s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+    footer{margin-top:34px;background:linear-gradient(135deg,#022c22,#064e3b);color:#ccfbf1;padding:22px;text-align:center}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-radius:18px;padding:16px;text-align:center;animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .stat b{font-size:26px}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">Agenda Desa Pintar</div>
+      <nav class="menu">
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil Desa</a>
+        <a href="#layanan">Layanan Warga</a>
+        <a href="#berita">Berita & Kegiatan</a>
+        <a href="#download">Download</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#kontak">Kontak & SOS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="card">
+        <span class="pill">Portal Resmi Desa</span>
+        <h1>Informasi & Layanan Warga Terpadu</h1>
+        <p>Pengumuman penting, layanan publik, dan agenda desa dalam satu portal yang mudah diakses.</p>
+        <div class="quick">
+          <button class="btn primary" onclick="scrollToId('layanan')">Ajukan Dokumen</button>
+          <button class="btn ghost" onclick="scrollToId('berita')">Agenda Desa</button>
+          <button class="btn ghost" onclick="scrollToId('kontak')">Hotline Darurat</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Pengumuman Terbaru</h2>
+        <div class="list" id="announcements"></div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="grid">
+        <div class="card"><h2>Sejarah Desa</h2><p>Ringkasan sejarah berdirinya desa dan perkembangan hingga saat ini.</p></div>
+        <div class="card"><h2>Struktur Pemerintahan</h2><p>Kepala Desa, Sekretaris, dan perangkat desa lainnya.</p></div>
+        <div class="card"><h2>Peta & Demografis</h2><p>Peta wilayah, jumlah penduduk, dan komposisi demografis.</p></div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="card">
+        <h2>Layanan Warga</h2>
+        <div class="tabs">
+          <div class="tab active" data-tab="dokumen">Permohonan Dokumen</div>
+          <div class="tab" data-tab="reservasi">Reservasi Fasilitas</div>
+          <div class="tab" data-tab="lapor">Pelaporan Masalah</div>
+        </div>
+        <div id="dokumen" class="tabpane">
+          <form onsubmit="submitMock(event,'Permohonan dokumen terkirim')">
+            <input placeholder="Nama Lengkap" required />
+            <select required><option value="">Pilih Dokumen</option><option>Surat Pengantar</option><option>KK</option><option>KTP</option></select>
+            <textarea placeholder="Keterangan"></textarea>
+            <button class="btn primary">Kirim</button>
+          </form>
+        </div>
+        <div id="reservasi" class="tabpane hidden">
+          <form onsubmit="submitMock(event,'Reservasi tercatat')">
+            <select required><option value="">Fasilitas</option><option>Aula</option><option>Lapangan</option></select>
+            <input type="date" required />
+            <button class="btn primary">Reservasi</button>
+          </form>
+        </div>
+        <div id="lapor" class="tabpane hidden">
+          <form onsubmit="submitMock(event,'Laporan dikirim')">
+            <select required><option value="">Jenis Masalah</option><option>Jalan</option><option>Sampah</option><option>Fasilitas</option></select>
+            <textarea placeholder="Detail lokasi & masalah" required></textarea>
+            <button class="btn primary">Laporkan</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="berita">
+      <div class="card">
+        <h2>Berita & Kegiatan</h2>
+        <div class="list" id="news"></div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="card">
+        <h2>Download</h2>
+        <div class="list">
+          <div class="item"><span>Formulir Resmi</span><span class="badge">PDF</span></div>
+          <div class="item"><span>Peraturan Desa</span><span class="badge">DOC</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="statistik">
+      <div class="card">
+        <h2>Statistik Desa</h2>
+        <div class="stats">
+          <div class="stat"><b id="pop">0</b><div>Penduduk</div></div>
+          <div class="stat"><b id="kk">0</b><div>Kepala Keluarga</div></div>
+          <div class="stat"><b id="umkm">0</b><div>UMKM</div></div>
+          <div class="stat"><b id="produk">0</b><div>Produksi Lokal</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="grid">
+        <div class="card"><h2>Kontak Perangkat Desa</h2><p>Telepon: 08xx-xxxx-xxxx<br>Email: desa@contoh.id</p></div>
+        <div class="card"><h2>Hotline Darurat</h2><p><b>112</b> Nasional<br><b>119</b> Kesehatan</p></div>
+        <div class="card"><h2>Jam Layanan</h2><p>Senin–Jumat 08.00–16.00</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 Agenda Desa Pintar • Transparan • Partisipatif • Cepat</div>
+  </footer>
+
+  <script>
+    const announcements=[
+      'Musyawarah Desa Jumat 19.00','Pembagian Bantuan Sosial','Perbaikan Jalan Utama'
+    ];
+    const news=[
+      'Kerja bakti massal warga','Pelatihan UMKM lokal','Festival budaya desa'
+    ];
+    const annWrap=document.getElementById('announcements');
+    announcements.forEach(t=>{
+      const d=document.createElement('div');d.className='item';d.innerHTML=`<span>${t}</span><span class="badge">Baru</span>`;annWrap.appendChild(d)
+    })
+    const newsWrap=document.getElementById('news');
+    news.forEach(t=>{
+      const d=document.createElement('div');d.className='item';d.innerHTML=`<span>${t}</span><span class="badge">Info</span>`;newsWrap.appendChild(d)
+    })
+    document.querySelectorAll('.tab').forEach(tab=>{
+      tab.onclick=()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.tabpane').forEach(p=>p.classList.add('hidden'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.remove('hidden');
+      }
+    })
+    function submitMock(e,msg){e.preventDefault();alert(msg);e.target.reset()}
+    function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+    const counters=[['pop',1245],['kk',410],['umkm',67],['produk',12]];
+    counters.forEach(([id,val])=>{
+      let c=0;const el=document.getElementById(id);const i=setInterval(()=>{c+=Math.ceil(val/30);if(c>=val){c=val;clearInterval(i)}el.textContent=c},40)
+    })
+  </script>
+</body>
+</html>
